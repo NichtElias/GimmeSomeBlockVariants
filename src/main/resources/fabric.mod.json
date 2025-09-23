@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "gimmesbv",
+  "version": "${version}",
+  "name": "Gimme Some Block Variants",
+  "description": "A mod adding some block variants that really should be in the base game.",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/gimmesbv/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "party.elias.gimmesbv.client.GimmeSomeBlockVariantsClient"
+    ],
+    "main": [
+      "party.elias.gimmesbv.GimmeSomeBlockVariants"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
