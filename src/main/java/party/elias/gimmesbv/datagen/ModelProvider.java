@@ -3,7 +3,6 @@ package party.elias.gimmesbv.datagen;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
 import net.minecraft.client.data.BlockStateModelGenerator;
 import net.minecraft.client.data.ItemModelGenerator;
 import net.minecraft.client.data.Models;
@@ -21,7 +20,7 @@ public class ModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator bsmg) {
         for (ModBlocks.BlockVariant variant : ModBlocks.WALL_VARIANTS) {
-            genWall(bsmg, variant.variant(), variant.base());
+            genWall(bsmg, variant);
         }
     }
 
@@ -35,8 +34,10 @@ public class ModelProvider extends FabricModelProvider {
         return "GimmeSomeBlockVariants Model Provider";
     }
 
-    private void genWall(BlockStateModelGenerator bsmg, Block block, Block base) {
-        TextureMap textureMap = TextureMap.all(base);
+    private void genWall(BlockStateModelGenerator bsmg, ModBlocks.BlockVariant variant) {
+        Block block = variant.variant();
+
+        TextureMap textureMap = variant.textureMapSource().apply(variant.base());
 
         WeightedVariant weightedVariant = BlockStateModelGenerator.createWeightedVariant(
                 Models.TEMPLATE_WALL_POST.upload(block, textureMap, bsmg.modelCollector)

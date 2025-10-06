@@ -1,6 +1,8 @@
 package party.elias.gimmesbv;
 
 import net.minecraft.block.*;
+import net.minecraft.client.data.TextureKey;
+import net.minecraft.client.data.TextureMap;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -19,8 +21,12 @@ public class ModBlocks {
     public static final HashSet<BlockVariant> VARIANTS = new HashSet<>();
 
     private static Block registerWallVariant(String name, Block base) {
+        return registerWallVariant(name, base, TextureMap::all);
+    }
+
+    private static Block registerWallVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
         Block variant = register(name, WallBlock::new, AbstractBlock.Settings.copy(base));
-        WALL_VARIANTS.add(new BlockVariant(base, variant));
+        WALL_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
@@ -41,9 +47,30 @@ public class ModBlocks {
 
     public static final Block DARK_PRISMARINE_WALL = registerWallVariant("dark_prismarine_wall", Blocks.DARK_PRISMARINE);
 
+    public static final Block STONE_WALL = registerWallVariant("stone_wall", Blocks.STONE);
+
+    public static final Block PURPUR_WALL = registerWallVariant("purpur_wall", Blocks.PURPUR_BLOCK);
+
+    public static final Block QUARTZ_WALL = registerWallVariant("quartz_wall", Blocks.QUARTZ_BLOCK, BlockVariant.TEXTURE_MAP_SOURCE_SIDE);
+
+    public static final Block SMOOTH_QUARTZ_WALL = registerWallVariant("smooth_quartz_wall", Blocks.SMOOTH_QUARTZ, BlockVariant.TEXTURE_MAP_SOURCE_SMOOTH_QUARTZ);
+
+    public static final Block POLISHED_ANDESITE_WALL = registerWallVariant("polished_andesite_wall", Blocks.POLISHED_ANDESITE);
+
+    public static final Block POLISHED_DIORITE_WALL = registerWallVariant("polished_diorite_wall", Blocks.POLISHED_DIORITE);
+
+    public static final Block POLISHED_GRANITE_WALL = registerWallVariant("polished_granite_wall", Blocks.POLISHED_GRANITE);
+
     static {
         VARIANTS.addAll(WALL_VARIANTS);
     }
 
-    public record BlockVariant(Block base, Block variant) { }
+    public record BlockVariant(Block base, Block variant, Function<Block, TextureMap> textureMapSource) {
+
+        public static final Function<Block, TextureMap> TEXTURE_MAP_SOURCE_SIDE =
+                base -> new TextureMap().put(TextureKey.ALL, Registries.BLOCK.getId(base).withPath(path -> "block/" + path + "_side"));
+        public static final Function<Block, TextureMap> TEXTURE_MAP_SOURCE_SMOOTH_QUARTZ =
+                base -> new TextureMap().put(TextureKey.ALL, Identifier.ofVanilla("block/quartz_block_bottom"));
+
+    }
 }

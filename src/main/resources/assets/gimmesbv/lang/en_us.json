@@ -1,4 +1,11 @@
 {
   "block.gimmesbv.prismarine_brick_wall": "Prismarine Brick Wall",
-  "block.gimmesbv.dark_prismarine_wall": "Dark Prismarine Wall"
+  "block.gimmesbv.dark_prismarine_wall": "Dark Prismarine Wall",
+  "block.gimmesbv.stone_wall": "Stone Wall",
+  "block.gimmesbv.purpur_wall": "Purpur Wall",
+  "block.gimmesbv.quartz_wall": "Quartz Wall",
+  "block.gimmesbv.smooth_quartz_wall": "Smooth Quartz Wall",
+  "block.gimmesbv.polished_andesite_wall": "Polished Andesite Wall",
+  "block.gimmesbv.polished_diorite_wall": "Polished Diorite Wall",
+  "block.gimmesbv.polished_granite_wall": "Polished Granite Wall"
 }
