@@ -15,6 +15,9 @@
     ],
     "main": [
       "party.elias.gimmesbv.GimmeSomeBlockVariants"
+    ],
+    "fabric-datagen": [
+      "party.elias.gimmesbv.datagen.GimmeSomeBlockVariantsDataGenerator"
     ]
   },
   "depends": {

@@ -14,7 +14,9 @@ public class GimmeSomeBlockVariants implements ModInitializer {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(
                 (itemGroup) -> {
-                    itemGroup.add(ModBlocks.PRISMARINE_BRICK_WALL.asItem());
+                    for (ModBlocks.BlockVariant variant : ModBlocks.VARIANTS) {
+                        itemGroup.add(variant.variant());
+                    }
                 }
         );
     }
