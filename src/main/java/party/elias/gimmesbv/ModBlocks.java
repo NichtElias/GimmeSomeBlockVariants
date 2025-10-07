@@ -53,13 +53,20 @@ public class ModBlocks {
 
     public static final Block QUARTZ_WALL = registerWallVariant("quartz_wall", Blocks.QUARTZ_BLOCK, BlockVariant.TEXTURE_MAP_SOURCE_SIDE);
 
-    public static final Block SMOOTH_QUARTZ_WALL = registerWallVariant("smooth_quartz_wall", Blocks.SMOOTH_QUARTZ, BlockVariant.TEXTURE_MAP_SOURCE_SMOOTH_QUARTZ);
+    public static final Block SMOOTH_QUARTZ_WALL = registerWallVariant("smooth_quartz_wall", Blocks.SMOOTH_QUARTZ,
+            BlockVariant.textureMapAllFromVanilla("block/quartz_block_bottom"));
 
     public static final Block POLISHED_ANDESITE_WALL = registerWallVariant("polished_andesite_wall", Blocks.POLISHED_ANDESITE);
 
     public static final Block POLISHED_DIORITE_WALL = registerWallVariant("polished_diorite_wall", Blocks.POLISHED_DIORITE);
 
     public static final Block POLISHED_GRANITE_WALL = registerWallVariant("polished_granite_wall", Blocks.POLISHED_GRANITE);
+
+    public static final Block SMOOTH_SANDSTONE_WALL = registerWallVariant("smooth_sandstone_wall", Blocks.SMOOTH_SANDSTONE,
+            BlockVariant.textureMapAllFromVanilla("block/sandstone_top"));
+
+    public static final Block SMOOTH_RED_SANDSTONE_WALL = registerWallVariant("smooth_red_sandstone_wall", Blocks.SMOOTH_RED_SANDSTONE,
+            BlockVariant.textureMapAllFromVanilla("block/red_sandstone_top"));
 
     static {
         VARIANTS.addAll(WALL_VARIANTS);
@@ -69,8 +76,10 @@ public class ModBlocks {
 
         public static final Function<Block, TextureMap> TEXTURE_MAP_SOURCE_SIDE =
                 base -> new TextureMap().put(TextureKey.ALL, Registries.BLOCK.getId(base).withPath(path -> "block/" + path + "_side"));
-        public static final Function<Block, TextureMap> TEXTURE_MAP_SOURCE_SMOOTH_QUARTZ =
-                base -> new TextureMap().put(TextureKey.ALL, Identifier.ofVanilla("block/quartz_block_bottom"));
+
+        public static Function<Block, TextureMap> textureMapAllFromVanilla(String vanillaTexturePath) {
+            return base -> new TextureMap().put(TextureKey.ALL, Identifier.ofVanilla(vanillaTexturePath));
+        }
 
     }
 }
