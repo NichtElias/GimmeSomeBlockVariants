@@ -1,6 +1,7 @@
 package party.elias.gimmesbv;
 
 import net.minecraft.block.*;
+import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.client.data.TextureKey;
 import net.minecraft.client.data.TextureMap;
 import net.minecraft.item.BlockItem;
@@ -17,6 +18,8 @@ import java.util.function.Function;
 public class ModBlocks {
 
     public static final HashSet<BlockVariant> WALL_VARIANTS = new HashSet<>();
+    public static final HashSet<BlockVariant> BUTTON_VARIANTS = new HashSet<>();
+    public static final HashSet<BlockVariant> PRESSURE_PLATE_VARIANTS = new HashSet<>();
 
     public static final HashSet<BlockVariant> VARIANTS = new HashSet<>();
 
@@ -25,8 +28,33 @@ public class ModBlocks {
     }
 
     private static Block registerWallVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
-        Block variant = register(name, WallBlock::new, AbstractBlock.Settings.copy(base));
+        Block variant = register(name, WallBlock::new, AbstractBlock.Settings.copyShallow(base).solid());
         WALL_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
+        return variant;
+    }
+
+    private static Block registerButtonVariant(String name, Block base) {
+        return registerButtonVariant(name, base, TextureMap::all);
+    }
+
+    private static Block registerButtonVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
+        Block variant = register(name, settings -> new ButtonBlock(BlockSetType.STONE, 20, settings), Blocks.createButtonSettings());
+        BUTTON_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
+        return variant;
+    }
+
+    private static Block registerPressurePlateVariant(String name, Block base) {
+        return registerPressurePlateVariant(name, base, TextureMap::all);
+    }
+
+    private static Block registerPressurePlateVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
+        Block variant = register(name, settings -> new PressurePlateBlock(BlockSetType.STONE, settings),
+                AbstractBlock.Settings.copyShallow(base)
+                        .noCollision()
+                        .strength(0.5F)
+                        .pistonBehavior(PistonBehavior.DESTROY)
+        );
+        PRESSURE_PLATE_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
@@ -68,8 +96,30 @@ public class ModBlocks {
     public static final Block SMOOTH_RED_SANDSTONE_WALL = registerWallVariant("smooth_red_sandstone_wall", Blocks.SMOOTH_RED_SANDSTONE,
             BlockVariant.textureMapAllFromVanilla("block/red_sandstone_top"));
 
+    public static final Block POLISHED_ANDESITE_BUTTON = registerButtonVariant("polished_andesite_button", Blocks.POLISHED_ANDESITE);
+
+    public static final Block POLISHED_DIORITE_BUTTON = registerButtonVariant("polished_diorite_button", Blocks.POLISHED_DIORITE);
+
+    public static final Block POLISHED_GRANITE_BUTTON = registerButtonVariant("polished_granite_button", Blocks.POLISHED_GRANITE);
+
+    public static final Block POLISHED_TUFF_BUTTON = registerButtonVariant("polished_tuff_button", Blocks.POLISHED_TUFF);
+
+    public static final Block POLISHED_DEEPSLATE_BUTTON = registerButtonVariant("polished_deepslate_button", Blocks.POLISHED_DEEPSLATE);
+
+    public static final Block POLISHED_ANDESITE_PRESSURE_PLATE = registerPressurePlateVariant("polished_andesite_pressure_plate", Blocks.POLISHED_ANDESITE);
+
+    public static final Block POLISHED_DIORITE_PRESSURE_PLATE = registerPressurePlateVariant("polished_diorite_pressure_plate", Blocks.POLISHED_DIORITE);
+
+    public static final Block POLISHED_GRANITE_PRESSURE_PLATE = registerPressurePlateVariant("polished_granite_pressure_plate", Blocks.POLISHED_GRANITE);
+
+    public static final Block POLISHED_TUFF_PRESSURE_PLATE = registerPressurePlateVariant("polished_tuff_pressure_plate", Blocks.POLISHED_TUFF);
+
+    public static final Block POLISHED_DEEPSLATE_PRESSURE_PLATE = registerPressurePlateVariant("polished_deepslate_pressure_plate", Blocks.POLISHED_DEEPSLATE);
+
     static {
         VARIANTS.addAll(WALL_VARIANTS);
+        VARIANTS.addAll(BUTTON_VARIANTS);
+        VARIANTS.addAll(PRESSURE_PLATE_VARIANTS);
     }
 
     public record BlockVariant(Block base, Block variant, Function<Block, TextureMap> textureMapSource) {

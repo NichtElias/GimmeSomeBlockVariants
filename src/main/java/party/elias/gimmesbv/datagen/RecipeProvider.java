@@ -28,6 +28,17 @@ public class RecipeProvider extends FabricRecipeProvider {
                     offerWallRecipe(RecipeCategory.DECORATIONS, variant.variant(), variant.base());
                     offerStonecuttingRecipe(RecipeCategory.DECORATIONS, variant.variant(), variant.base());
                 }
+
+                for (ModBlocks.BlockVariant variant : ModBlocks.BUTTON_VARIANTS) {
+                    createShapeless(RecipeCategory.REDSTONE, variant.variant())
+                            .input(variant.base())
+                            .criterion(hasItem(variant.base()), conditionsFromItem(variant.base()))
+                            .offerTo(this.exporter);
+                }
+
+                for (ModBlocks.BlockVariant variant : ModBlocks.PRESSURE_PLATE_VARIANTS) {
+                    offerPressurePlateRecipe(variant.variant(), variant.base());
+                }
             }
         };
     }

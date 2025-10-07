@@ -9,5 +9,15 @@
   "block.gimmesbv.polished_diorite_wall": "Polished Diorite Wall",
   "block.gimmesbv.polished_granite_wall": "Polished Granite Wall",
   "block.gimmesbv.smooth_sandstone_wall": "Smooth Sandstone Wall",
-  "block.gimmesbv.smooth_red_sandstone_wall": "Smooth Red Sandstone Wall"
+  "block.gimmesbv.smooth_red_sandstone_wall": "Smooth Red Sandstone Wall",
+  "block.gimmesbv.polished_andesite_button": "Polished Andesite Button",
+  "block.gimmesbv.polished_diorite_button": "Polished Diorite Button",
+  "block.gimmesbv.polished_granite_button": "Polished Granite Button",
+  "block.gimmesbv.polished_tuff_button": "Polished Tuff Button",
+  "block.gimmesbv.polished_deepslate_button": "Polished Deepslate Button",
+  "block.gimmesbv.polished_andesite_pressure_plate": "Polished Andesite Pressure Plate",
+  "block.gimmesbv.polished_diorite_pressure_plate": "Polished Diorite Pressure Plate",
+  "block.gimmesbv.polished_granite_pressure_plate": "Polished Granite Pressure Plate",
+  "block.gimmesbv.polished_tuff_pressure_plate": "Polished Tuff Pressure Plate",
+  "block.gimmesbv.polished_deepslate_pressure_plate": "Polished Deepslate Pressure Plate"
 }

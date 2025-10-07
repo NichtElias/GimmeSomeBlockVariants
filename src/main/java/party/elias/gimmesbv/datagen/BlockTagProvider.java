@@ -25,5 +25,21 @@ public class BlockTagProvider extends FabricTagProvider.BlockTagProvider {
         }
 
         wallBuilder.setReplace(false);
+
+        ProvidedTagBuilder<Block, Block> buttonBuilder = valueLookupBuilder(BlockTags.STONE_BUTTONS);
+
+        for (ModBlocks.BlockVariant variant : ModBlocks.BUTTON_VARIANTS) {
+            buttonBuilder.add(variant.variant());
+        }
+
+        buttonBuilder.setReplace(false);
+
+        ProvidedTagBuilder<Block, Block> pressurePlateBuilder = valueLookupBuilder(BlockTags.STONE_PRESSURE_PLATES);
+
+        for (ModBlocks.BlockVariant variant : ModBlocks.PRESSURE_PLATE_VARIANTS) {
+            pressurePlateBuilder.add(variant.variant());
+        }
+
+        pressurePlateBuilder.setReplace(false);
     }
 }
