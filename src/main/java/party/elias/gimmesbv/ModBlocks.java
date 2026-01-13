@@ -1,5 +1,7 @@
 package party.elias.gimmesbv;
 
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.*;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.client.data.TextureKey;
@@ -24,27 +26,29 @@ public class ModBlocks {
     public static final HashSet<BlockVariant> VARIANTS = new HashSet<>();
 
     private static Block registerWallVariant(String name, Block base) {
-        return registerWallVariant(name, base, TextureMap::all);
+        return registerWallVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMap::all);
     }
 
     private static Block registerWallVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
         Block variant = register(name, WallBlock::new, AbstractBlock.Settings.copyShallow(base).solid());
-        WALL_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
+            WALL_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
     private static Block registerButtonVariant(String name, Block base) {
-        return registerButtonVariant(name, base, TextureMap::all);
+        return registerButtonVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMap::all);
     }
 
     private static Block registerButtonVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
         Block variant = register(name, settings -> new ButtonBlock(BlockSetType.STONE, 20, settings), Blocks.createButtonSettings());
-        BUTTON_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
+            BUTTON_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
     private static Block registerPressurePlateVariant(String name, Block base) {
-        return registerPressurePlateVariant(name, base, TextureMap::all);
+        return registerPressurePlateVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMap::all);
     }
 
     private static Block registerPressurePlateVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
@@ -54,7 +58,8 @@ public class ModBlocks {
                         .strength(0.5F)
                         .pistonBehavior(PistonBehavior.DESTROY)
         );
-        PRESSURE_PLATE_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
+            PRESSURE_PLATE_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
@@ -79,10 +84,10 @@ public class ModBlocks {
 
     public static final Block PURPUR_WALL = registerWallVariant("purpur_wall", Blocks.PURPUR_BLOCK);
 
-    public static final Block QUARTZ_WALL = registerWallVariant("quartz_wall", Blocks.QUARTZ_BLOCK, BlockVariant.TEXTURE_MAP_SOURCE_SIDE);
+    public static final Block QUARTZ_WALL = registerWallVariant("quartz_wall", Blocks.QUARTZ_BLOCK, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : BlockVariant.TEXTURE_MAP_SOURCE_SIDE);
 
     public static final Block SMOOTH_QUARTZ_WALL = registerWallVariant("smooth_quartz_wall", Blocks.SMOOTH_QUARTZ,
-            BlockVariant.textureMapAllFromVanilla("block/quartz_block_bottom"));
+            FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : BlockVariant.textureMapAllFromVanilla("block/quartz_block_bottom"));
 
     public static final Block POLISHED_ANDESITE_WALL = registerWallVariant("polished_andesite_wall", Blocks.POLISHED_ANDESITE);
 
@@ -91,10 +96,10 @@ public class ModBlocks {
     public static final Block POLISHED_GRANITE_WALL = registerWallVariant("polished_granite_wall", Blocks.POLISHED_GRANITE);
 
     public static final Block SMOOTH_SANDSTONE_WALL = registerWallVariant("smooth_sandstone_wall", Blocks.SMOOTH_SANDSTONE,
-            BlockVariant.textureMapAllFromVanilla("block/sandstone_top"));
+            FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : BlockVariant.textureMapAllFromVanilla("block/sandstone_top"));
 
     public static final Block SMOOTH_RED_SANDSTONE_WALL = registerWallVariant("smooth_red_sandstone_wall", Blocks.SMOOTH_RED_SANDSTONE,
-            BlockVariant.textureMapAllFromVanilla("block/red_sandstone_top"));
+            FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : BlockVariant.textureMapAllFromVanilla("block/red_sandstone_top"));
 
     public static final Block POLISHED_ANDESITE_BUTTON = registerButtonVariant("polished_andesite_button", Blocks.POLISHED_ANDESITE);
 
