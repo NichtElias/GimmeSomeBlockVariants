@@ -59,7 +59,7 @@ public class ModBlocks {
                 BlockBehaviour.Properties.ofFullCopy(base)
                         .noCollision()
                         .strength(0.5F)
-                        .pushReaction(PushReaction.DESTROY)
+                        .pushReaction(PushReaction.POPPED)
         );
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
             PRESSURE_PLATE_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
