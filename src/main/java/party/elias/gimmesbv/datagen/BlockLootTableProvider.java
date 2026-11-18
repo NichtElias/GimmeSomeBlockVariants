@@ -1,14 +1,14 @@
 package party.elias.gimmesbv.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
-import net.minecraft.registry.RegistryWrapper;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.core.HolderLookup;
 import party.elias.gimmesbv.ModBlocks;
 
 import java.util.concurrent.CompletableFuture;
 
-public class BlockLootTableProvider extends FabricBlockLootTableProvider {
-    protected BlockLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
+public class BlockLootTableProvider extends FabricBlockLootSubProvider {
+    protected BlockLootTableProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(dataOutput, registryLookup);
     }
 
@@ -16,7 +16,7 @@ public class BlockLootTableProvider extends FabricBlockLootTableProvider {
     public void generate() {
 
         for (ModBlocks.BlockVariant variant : ModBlocks.VARIANTS) {
-            addDrop(variant.variant());
+            dropSelf(variant.variant());
         }
     }
 }

@@ -2,17 +2,20 @@ package party.elias.gimmesbv;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.block.*;
-import net.minecraft.block.piston.PistonBehavior;
-import net.minecraft.client.data.TextureKey;
-import net.minecraft.client.data.TextureMap;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.material.PushReaction;
 
 import java.util.HashSet;
 import java.util.function.Function;
@@ -26,52 +29,52 @@ public class ModBlocks {
     public static final HashSet<BlockVariant> VARIANTS = new HashSet<>();
 
     private static Block registerWallVariant(String name, Block base) {
-        return registerWallVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMap::all);
+        return registerWallVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMapping::cube);
     }
 
-    private static Block registerWallVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
-        Block variant = register(name, WallBlock::new, AbstractBlock.Settings.copyShallow(base).solid());
+    private static Block registerWallVariant(String name, Block base, Function<Block, TextureMapping> textureMapSource) {
+        Block variant = register(name, WallBlock::new, BlockBehaviour.Properties.ofFullCopy(base).forceSolidOn());
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
             WALL_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
     private static Block registerButtonVariant(String name, Block base) {
-        return registerButtonVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMap::all);
+        return registerButtonVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMapping::cube);
     }
 
-    private static Block registerButtonVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
-        Block variant = register(name, settings -> new ButtonBlock(BlockSetType.STONE, 20, settings), Blocks.createButtonSettings());
+    private static Block registerButtonVariant(String name, Block base, Function<Block, TextureMapping> textureMapSource) {
+        Block variant = register(name, settings -> new ButtonBlock(BlockSetType.STONE, 20, settings), Blocks.buttonProperties());
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
             BUTTON_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
     private static Block registerPressurePlateVariant(String name, Block base) {
-        return registerPressurePlateVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMap::all);
+        return registerPressurePlateVariant(name, base, FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER ? null : TextureMapping::cube);
     }
 
-    private static Block registerPressurePlateVariant(String name, Block base, Function<Block, TextureMap> textureMapSource) {
+    private static Block registerPressurePlateVariant(String name, Block base, Function<Block, TextureMapping> textureMapSource) {
         Block variant = register(name, settings -> new PressurePlateBlock(BlockSetType.STONE, settings),
-                AbstractBlock.Settings.copyShallow(base)
+                BlockBehaviour.Properties.ofFullCopy(base)
                         .noCollision()
                         .strength(0.5F)
-                        .pistonBehavior(PistonBehavior.DESTROY)
+                        .pushReaction(PushReaction.DESTROY)
         );
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT)
             PRESSURE_PLATE_VARIANTS.add(new BlockVariant(base, variant, textureMapSource));
         return variant;
     }
 
-    private static Block register(String name, Function<AbstractBlock.Settings, Block> blockFactory, AbstractBlock.Settings blockSettings) {
-        RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(GimmeSomeBlockVariants.MODID, name));
-        RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(GimmeSomeBlockVariants.MODID, name));
+    private static Block register(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties blockSettings) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(GimmeSomeBlockVariants.MODID, name));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(GimmeSomeBlockVariants.MODID, name));
 
-        Block block = blockFactory.apply(blockSettings.registryKey(blockKey));
-        BlockItem item = new BlockItem(block, new Item.Settings().registryKey(itemKey).useBlockPrefixedTranslationKey());
+        Block block = blockFactory.apply(blockSettings.setId(blockKey));
+        BlockItem item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
 
-        Registry.register(Registries.ITEM, itemKey, item);
-        return Registry.register(Registries.BLOCK, blockKey, block);
+        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+        return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
     }
 
     public static void init() {}
@@ -127,13 +130,13 @@ public class ModBlocks {
         VARIANTS.addAll(PRESSURE_PLATE_VARIANTS);
     }
 
-    public record BlockVariant(Block base, Block variant, Function<Block, TextureMap> textureMapSource) {
+    public record BlockVariant(Block base, Block variant, Function<Block, TextureMapping> textureMapSource) {
 
-        public static final Function<Block, TextureMap> TEXTURE_MAP_SOURCE_SIDE =
-                base -> new TextureMap().put(TextureKey.ALL, Registries.BLOCK.getId(base).withPath(path -> "block/" + path + "_side"));
+        public static final Function<Block, TextureMapping> TEXTURE_MAP_SOURCE_SIDE =
+                base -> new TextureMapping().put(TextureSlot.ALL, new Material(BuiltInRegistries.BLOCK.getKey(base).withPath(path -> "block/" + path + "_side")));
 
-        public static Function<Block, TextureMap> textureMapAllFromVanilla(String vanillaTexturePath) {
-            return base -> new TextureMap().put(TextureKey.ALL, Identifier.ofVanilla(vanillaTexturePath));
+        public static Function<Block, TextureMapping> textureMapAllFromVanilla(String vanillaTexturePath) {
+            return base -> new TextureMapping().put(TextureSlot.ALL, new Material(Identifier.withDefaultNamespace(vanillaTexturePath)));
         }
 
     }

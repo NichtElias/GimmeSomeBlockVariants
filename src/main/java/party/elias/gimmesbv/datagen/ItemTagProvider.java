@@ -1,26 +1,25 @@
 package party.elias.gimmesbv.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
-import net.minecraft.block.Block;
-import net.minecraft.data.tag.ProvidedTagBuilder;
-import net.minecraft.item.Item;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.registry.tag.ItemTags;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.tags.TagAppender;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import party.elias.gimmesbv.ModBlocks;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
+public class ItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
-    public ItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+    public ItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
     @Override
-    protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
-        ProvidedTagBuilder<Item, Item> wallBuilder = valueLookupBuilder(ItemTags.WALLS);
+    protected void addTags(HolderLookup.Provider registries) {
+        TagAppender<Item, Item> wallBuilder = valueLookupBuilder(ItemTags.WALLS);
 
         for (ModBlocks.BlockVariant variant : ModBlocks.WALL_VARIANTS) {
             wallBuilder.add(variant.variant().asItem());
@@ -28,7 +27,7 @@ public class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
         wallBuilder.setReplace(false);
 
-        ProvidedTagBuilder<Item, Item> buttonBuilder = valueLookupBuilder(ItemTags.STONE_BUTTONS);
+        TagAppender<Item, Item> buttonBuilder = valueLookupBuilder(ItemTags.STONE_BUTTONS);
 
         for (ModBlocks.BlockVariant variant : ModBlocks.BUTTON_VARIANTS) {
             buttonBuilder.add(variant.variant().asItem());

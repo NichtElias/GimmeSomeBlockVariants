@@ -1,39 +1,39 @@
 package party.elias.gimmesbv.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.block.Block;
-import net.minecraft.client.data.BlockStateModelGenerator;
-import net.minecraft.client.data.ItemModelGenerator;
-import net.minecraft.client.data.Models;
-import net.minecraft.client.data.TextureMap;
-import net.minecraft.client.render.model.json.WeightedVariant;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import party.elias.gimmesbv.ModBlocks;
 
 public class ModelProvider extends FabricModelProvider {
 
-    public ModelProvider(FabricDataOutput output) {
+    public ModelProvider(FabricPackOutput output) {
         super(output);
     }
 
     @Override
-    public void generateBlockStateModels(BlockStateModelGenerator bsmg) {
+    public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         for (ModBlocks.BlockVariant variant : ModBlocks.WALL_VARIANTS) {
-            genWall(bsmg, variant);
+            genWall(blockModelGenerators, variant);
         }
 
         for (ModBlocks.BlockVariant variant : ModBlocks.BUTTON_VARIANTS) {
-            genButton(bsmg, variant);
+            genButton(blockModelGenerators, variant);
         }
 
         for (ModBlocks.BlockVariant variant : ModBlocks.PRESSURE_PLATE_VARIANTS) {
-            genPressurePlate(bsmg, variant);
+            genPressurePlate(blockModelGenerators, variant);
         }
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
+    public void generateItemModels(ItemModelGenerators itemModelGenerators) {
 
     }
 
@@ -42,51 +42,51 @@ public class ModelProvider extends FabricModelProvider {
         return "GimmeSomeBlockVariants Model Provider";
     }
 
-    private void genWall(BlockStateModelGenerator bsmg, ModBlocks.BlockVariant variant) {
+    private void genWall(BlockModelGenerators blockModelGenerators, ModBlocks.BlockVariant variant) {
         Block block = variant.variant();
-        TextureMap textureMap = variant.textureMapSource().apply(variant.base());
+        TextureMapping textureMap = variant.textureMapSource().apply(variant.base());
 
-        WeightedVariant weightedVariant = BlockStateModelGenerator.createWeightedVariant(
-                Models.TEMPLATE_WALL_POST.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant = BlockModelGenerators.plainVariant(
+                ModelTemplates.WALL_POST.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        WeightedVariant weightedVariant2 = BlockStateModelGenerator.createWeightedVariant(
-                Models.TEMPLATE_WALL_SIDE.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant2 = BlockModelGenerators.plainVariant(
+                ModelTemplates.WALL_LOW_SIDE.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        WeightedVariant weightedVariant3 = BlockStateModelGenerator.createWeightedVariant(
-                Models.TEMPLATE_WALL_SIDE_TALL.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant3 = BlockModelGenerators.plainVariant(
+                ModelTemplates.WALL_TALL_SIDE.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        bsmg.blockStateCollector
-                .accept(BlockStateModelGenerator.createWallBlockState(block, weightedVariant, weightedVariant2, weightedVariant3));
-        Identifier identifier = Models.WALL_INVENTORY.upload(block, textureMap, bsmg.modelCollector);
-        bsmg.registerParentedItemModel(block, identifier);
+        blockModelGenerators.blockStateOutput
+                .accept(BlockModelGenerators.createWall(block, weightedVariant, weightedVariant2, weightedVariant3));
+        Identifier identifier = ModelTemplates.WALL_INVENTORY.create(block, textureMap, blockModelGenerators.modelOutput);
+        blockModelGenerators.registerSimpleItemModel(block, identifier);
     }
 
-    private void genButton(BlockStateModelGenerator bsmg, ModBlocks.BlockVariant variant) {
+    private void genButton(BlockModelGenerators blockModelGenerators, ModBlocks.BlockVariant variant) {
         Block block = variant.variant();
-        TextureMap textureMap = variant.textureMapSource().apply(variant.base());
+        TextureMapping textureMap = variant.textureMapSource().apply(variant.base());
 
-        WeightedVariant weightedVariant = BlockStateModelGenerator.createWeightedVariant(
-                Models.BUTTON.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant = BlockModelGenerators.plainVariant(
+                ModelTemplates.BUTTON.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        WeightedVariant weightedVariant2 = BlockStateModelGenerator.createWeightedVariant(
-                Models.BUTTON_PRESSED.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant2 = BlockModelGenerators.plainVariant(
+                ModelTemplates.BUTTON_PRESSED.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        bsmg.blockStateCollector.accept(BlockStateModelGenerator.createButtonBlockState(block, weightedVariant, weightedVariant2));
-        Identifier identifier = Models.BUTTON_INVENTORY.upload(block, textureMap, bsmg.modelCollector);
-        bsmg.registerParentedItemModel(block, identifier);
+        blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createButton(block, weightedVariant, weightedVariant2));
+        Identifier identifier = ModelTemplates.BUTTON_INVENTORY.create(block, textureMap, blockModelGenerators.modelOutput);
+        blockModelGenerators.registerSimpleItemModel(block, identifier);
     }
 
-    private void genPressurePlate(BlockStateModelGenerator bsmg, ModBlocks.BlockVariant variant) {
+    private void genPressurePlate(BlockModelGenerators blockModelGenerators, ModBlocks.BlockVariant variant) {
         Block block = variant.variant();
-        TextureMap textureMap = variant.textureMapSource().apply(variant.base());
+        TextureMapping textureMap = variant.textureMapSource().apply(variant.base());
 
-        WeightedVariant weightedVariant = BlockStateModelGenerator.createWeightedVariant(
-                Models.PRESSURE_PLATE_UP.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant = BlockModelGenerators.plainVariant(
+                ModelTemplates.PRESSURE_PLATE_UP.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        WeightedVariant weightedVariant2 = BlockStateModelGenerator.createWeightedVariant(
-                Models.PRESSURE_PLATE_DOWN.upload(block, textureMap, bsmg.modelCollector)
+        MultiVariant weightedVariant2 = BlockModelGenerators.plainVariant(
+                ModelTemplates.PRESSURE_PLATE_DOWN.create(block, textureMap, blockModelGenerators.modelOutput)
         );
-        bsmg.blockStateCollector
-                .accept(BlockStateModelGenerator.createPressurePlateBlockState(block, weightedVariant, weightedVariant2));
+        blockModelGenerators.blockStateOutput
+                .accept(BlockModelGenerators.createPressurePlate(block, weightedVariant, weightedVariant2));
     }
 }
